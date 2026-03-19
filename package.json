@@ -1,0 +1,46 @@
+{
+  "name": "typing-simulator",
+  "displayName": "Typing Simulator",
+  "description": "Simulates a live typing effect on an existing file by revealing characters one at a time as you press keys.",
+  "version": "0.0.1",
+  "publisher": "typing-simulator",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:typingSimulator.start"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "typingSimulator.start",
+        "title": "Typing Simulator: Start"
+      },
+      {
+        "command": "typingSimulator.stop",
+        "title": "Typing Simulator: Stop"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "typingSimulator.stop",
+        "key": "Escape",
+        "when": "typingSimulatorActive"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.3.0"
+  }
+}
